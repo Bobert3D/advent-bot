@@ -47,7 +47,7 @@ def welcome_newcomer(event, client, say):
     )
 
 
-@app.command("/help-newbie")
+@app.command("/idk-newbie")
 def handle_help_command(ack, respond, command):
     ack()
     topic = command.get("text", "").strip().lower()
@@ -60,7 +60,6 @@ def handle_help_command(ack, respond, command):
     else:
         respond(
             f"Hi <@{user_id}>! What ya need?!:\n"
-            # "• Type `/help-newbie channels` for recommended channels\n"
             "• Tag `@idk` in any channel with a question!"
         )
 
@@ -71,4 +70,5 @@ def message_hello(message, say):
 
 
 if __name__ == "__main__":
+    print("Bolt app is running!")
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
